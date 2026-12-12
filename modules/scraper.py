@@ -16,7 +16,7 @@ class CardScraper:
 
         self.driver = webdriver.Chrome(options=self.options)
         
-    def get_sets(self):
+    def get_sets(self) -> list[SetInfo]:
         self.driver.get("https://www.pokellector.com/sets")
 
         sets_element = self.driver.find_element(By.ID, "columnLeft")
@@ -45,12 +45,37 @@ class CardScraper:
         
         return sets
     
-    def get_cards(self, sets: list[SetInfo]):
+    def is_set_unreleased(self, card_listings) -> bool:
+        ''' Checks if set is unreleased '''
+        # Set is unreleased or new if:
+        #  it has div with class setinfo two siblings ago (because there's one more div between them)
+        div_2_before = card_listings.find_element(
+            By.XPATH,
+            "preceding-sibling::div[2]"
+        )
+
+        if "setinfo" not in div_2_before.get_attribute("class"):
+            return False
+        
+        #  and the set before has a certain text
+        preceding_div = card_listings.find_element(
+            By.XPATH,
+            "preceding-sibling::div[1]"
+        )
+
+        if "new or unreleased set" not in preceding_div.text.lower():
+            return False
+        
+        return True
+    
+    def get_cards(self, sets: list[SetInfo]) -> list[CardInfo]:
         id = 0
         cards = []
+        skipped_sets = []
         for set in sets:
             last_exception = None
 
+            skip_set = False
             for attempt in range(5):
 
                 try:
@@ -58,6 +83,10 @@ class CardScraper:
 
                     card_listings = self.driver.find_element(By.CLASS_NAME, "cardlisting")
                     card_names = card_listings.find_elements(By.CSS_SELECTOR, "div.card")
+
+                    if (self.is_set_unreleased(card_listings)):
+                        skipped_sets.append(set)
+                        skip_set = True
 
                     break
 
@@ -74,12 +103,18 @@ class CardScraper:
                     f"Failed loading set after 5 attempts: {set.url}"
                 ) from last_exception
 
+            if skip_set:
+                continue
+            
             for card in card_names:
                 card_title = card.find_element(By.TAG_NAME, "a").get_attribute("title")
                 card = CardInfo(id=id, card_title=card_title, set_id=set.id)
                 cards.append(card)
                 id += 1
         
+        for set in skipped_sets:
+            sets.remove(set)
+
         return cards
     
     def dispose(self):

@@ -14,7 +14,7 @@ This is the program. It downloads data from https://www.pokellector.com/sets and
 
 (When more pokemon are listed on the card - e.g. Alolan Exeggutor & Rowlet - it doesn't link the card to any pokemon).
 
-Just run *create_from_beginning.py*.
+Just run *full_create.py*.
 
 The program outputs two files - *set_names.txt* - containing information about sets and *master.txt* containing all card informations linked to the individual set ID from the former file.
 
@@ -23,8 +23,3 @@ The only trouble (as far as I know) I had with Nidoran♂ and Nidoran♀. They w
 ### Requirements
 Python (I ran it on 3.9.13, but there really shouldn't be anything preventing it from running it in the older versions).
 Other requirements are in [requirements.txt](requirements.txt) file. Just run `pip install -r requirements.txt` inside the folder.
-
-### Known issues
-Urshifu from Chilling Reign
-Dolliv
-Flabébé (unprintable char 'é' from web)

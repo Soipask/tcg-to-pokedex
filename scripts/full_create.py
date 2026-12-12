@@ -23,7 +23,7 @@ sets = scraper.get_sets()
 initialize_special_chars()
 
 if debug_mode:
-    cards = scraper.get_cards(sets[2:3])
+    cards = scraper.get_cards(sets[-4:])
 else:
     cards = scraper.get_cards(sets)
 
