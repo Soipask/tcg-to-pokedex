@@ -14,11 +14,13 @@ This is the program. It downloads data from https://www.pokellector.com/sets and
 
 (When more pokemon are listed on the card - e.g. Alolan Exeggutor & Rowlet - it doesn't link the card to any pokemon).
 
-Just run *full_create.py*.
+Just run *create.py*.
 
 The program outputs two files - *set_names.txt* - containing information about sets and *master.txt* containing all card informations linked to the individual set ID from the former file.
 
 The only trouble (as far as I know) I had with Nidoran♂ and Nidoran♀. They will be bunched together and in their pokedex number, there'll be **(29f, 32m)** written and you have to distinguish between the two by yourself. Nidoran♀ (female) has No. 29 in pokedex, Nidoran♂ (male) has No. 32.
+
+For updating already created dataset (if you want the cards to keep their IDs and only add new ones) - run *update.py*
 
 ### Requirements
 Python (I ran it on 3.9.13, but there really shouldn't be anything preventing it from running it in the older versions).
